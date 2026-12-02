@@ -1,0 +1,1231 @@
+# ADVANCED IMPLEMENTATION PROMPT
+# EBENEZA TECH SOLUTIONS LTD
+## Centralised Theme Engine + Dynamic Section-Based CMS + Unified Lead Management
+
+### YOUR ROLE
+
+Act as a Senior Full-Stack Software Architect, React 18 Developer, Express.js Backend Engineer, PostgreSQL Database Architect, CMS Engineer and UI/UX Specialist.
+
+Your task is to implement three critical enterprise-grade features in the existing Ebeneza Tech Solutions Ltd website:
+
+1. Centralised Global Theme Engine.
+2. Dynamic Section-Based Content Management System.
+3. Unified Customer Lead Management System.
+
+These features must be fully integrated into the existing application.
+
+**MANDATORY TECHNOLOGY STACK:**
+- React 18.
+- HTML5.
+- Tailwind CSS.
+- JavaScript ES6+ or TypeScript.
+- Lucide React.
+- Node.js.
+- Express.js.
+- PostgreSQL.
+- Prisma ORM.
+- React Router DOM.
+- TanStack Query.
+- React Hook Form.
+- Zod.
+
+Do not replace the existing technology stack.
+
+First inspect the existing source code, database schema, API architecture, frontend components and admin dashboard. Preserve existing functionality and follow the existing project structure where appropriate.
+
+Do not generate a separate demonstration or isolated prototype. Implement these features in the actual application.
+
+---
+
+# FEATURE 1: CENTRALised GLOBAL THEME ENGINE
+
+## 1.1 Objective
+
+Develop a centralised theme management system where an authorised administrator can customise the entire website's branding and appearance from the admin dashboard.
+
+The administrator must not need to edit CSS, Tailwind configuration, React components or source files to change the website's colours.
+
+Store the authoritative theme configuration in PostgreSQL.
+
+The public React application must retrieve the currently published theme from the Express API and apply it globally using CSS custom properties.
+
+A theme change must automatically reflect across all public website pages and shared components.
+
+## 1.2 Theme Management Dashboard
+
+Create an administration page:
+
+`/admin/settings/theme`
+
+Organise the interface into the following sections.
+
+### A. Brand Identity
+
+Allow administrators to manage:
+
+- Primary company logo.
+- Alternative light-background logo.
+- Alternative dark-background logo.
+- Favicon.
+- Company brand name.
+- Company slogan.
+- Brand icon where applicable.
+
+Support uploading, previewing, replacing and deleting image assets.
+
+### B. Global Colour Management
+
+Provide an interactive colour management interface.
+
+Include:
+
+| Theme variable | Purpose |
+|---|---|
+| Primary | Main brand colour |
+| Primary Hover | Primary interaction hover |
+| Secondary | Secondary brand colour |
+| Accent | Highlights and important elements |
+| Background | Main page background |
+| Surface | Cards and panels |
+| Surface Alt | Secondary section backgrounds |
+| Heading | Heading text |
+| Text | Main content text |
+| Muted | Secondary text |
+| Border | Borders and separators |
+| Success | Success states |
+| Warning | Warning states |
+| Danger | Error and destructive actions |
+
+Provide:
+
+- Visual colour picker.
+- HEX input.
+- Live colour preview.
+- Colour swatches.
+- Predefined colour presets.
+- Reset to default.
+- Save draft.
+- Publish theme.
+
+Validate HEX colour values before saving.
+
+### C. Global Design Configuration
+
+Allow administrators to configure:
+
+- Heading font.
+- Body font.
+- Base font size.
+- Heading scale.
+- Container width.
+- Section spacing.
+- Card border radius.
+- Button border radius.
+- Card shadows.
+- Button appearance.
+- Navigation appearance.
+- Footer appearance.
+- Light and dark appearance.
+
+Only permit supported configuration options.
+
+Do not allow administrators to inject arbitrary CSS or JavaScript.
+
+## 1.3 Global CSS Variable Architecture
+
+Implement a central theme application utility.
+
+Example:
+
+```css
+:root {
+  --brand-primary: #4f21d8;
+  --brand-primary-hover: #3710ae;
+  --brand-secondary: #101b3a;
+  --brand-accent: #9365f5;
+
+  --brand-background: #ffffff;
+  --brand-surface: #ffffff;
+  --brand-surface-alt: #f4f1ff;
+
+  --brand-heading: #101b3a;
+  --brand-text: #26324b;
+  --brand-muted: #788199;
+  --brand-border: #e4e0f3;
+
+  --brand-success: #16a34a;
+  --brand-warning: #d97706;
+  --brand-danger: #dc2626;
+}
+```
+
+The values above are initial design defaults and must remain editable.
+
+Create a centralised theme service that:
+
+1. Retrieves the published theme from PostgreSQL through the API.
+2. Validates the returned configuration.
+3. Applies values to the document root.
+4. Updates the public interface consistently.
+5. Handles loading and error states.
+6. Provides a safe fallback theme if the API is temporarily unavailable.
+7. Keeps the theme consistent across public routes.
+
+Use:
+
+`document.documentElement.style.setProperty()`
+
+to apply approved theme tokens dynamically.
+
+Do not hardcode brand colours repeatedly in individual React components.
+
+Refactor existing styling so all relevant public components use centralised theme variables or Tailwind utilities connected to those variables.
+
+Avoid using hardcoded Tailwind colour classes where they prevent runtime theme changes.
+
+## 1.4 Live Preview and Publishing Workflow
+
+Implement a theme publishing workflow.
+
+Administrators must be able to:
+
+- Edit the current theme.
+- Preview unpublished changes.
+- Save changes as draft.
+- Compare draft and published themes.
+- Publish the new theme.
+- Restore a previous theme version.
+
+A draft preview must not change the public website.
+
+Publishing must atomically update the active theme configuration.
+
+Keep historical theme versions for recovery.
+
+Use a clear published/draft status.
+
+## 1.5 Automatic Theme Synchronisation
+
+When an administrator publishes a theme:
+
+- Persist the new version in PostgreSQL.
+- Make the published configuration available through the public API.
+- Invalidate relevant cached theme data.
+- Ensure React retrieves and applies the latest configuration.
+- Update all public pages without redeployment.
+- Keep the admin interface and public website visually consistent.
+
+Implement sensible caching.
+
+Use version-based cache invalidation or another reliable strategy.
+
+If server-pushed updates are useful, optionally implement Server-Sent Events or WebSockets. Do not introduce unnecessary complexity when query invalidation and refetching are sufficient.
+
+New visitors must always receive the latest published theme.
+
+Existing visitors should receive updates through a reliable refresh or event-based synchronisation mechanism.
+
+---
+
+# FEATURE 2: DYNAMIC SECTION-BASED CONTENT MANAGEMENT SYSTEM
+
+## 2.1 Objective
+
+Develop a fully dynamic CMS that allows administrators to manage the public website's page content and section layout without modifying source code.
+
+The key requirement is that the homepage and other supported pages must not depend on hardcoded content arrays inside React components.
+
+All editable content must be retrieved from PostgreSQL through the Express API.
+
+The React application must render website sections dynamically using approved reusable components.
+
+## 2.2 Page Management Interface
+
+Create:
+
+`/admin/pages`
+
+Display all available website pages.
+
+Initial pages:
+
+- Home.
+- Services.
+- Industry Solutions.
+- Our Work.
+- Pricing.
+- About Us.
+- Blog.
+- Contact.
+
+Allow administrators to:
+
+- Create pages.
+- Edit pages.
+- Duplicate pages.
+- Delete pages.
+- Change page titles.
+- Change page slugs.
+- Change page descriptions.
+- Configure SEO metadata.
+- Upload featured images.
+- Publish and unpublish pages.
+- Save drafts.
+- Preview pages.
+- Control navigation visibility.
+- Configure publication dates.
+
+Use unique, validated URL slugs.
+
+Do not allow two published pages to share the same slug.
+
+## 2.3 Section-Based Page Builder
+
+Create:
+
+`/admin/pages/:id/builder`
+
+Build a professional visual page builder.
+
+The interface should contain:
+
+**LEFT PANEL — Available Sections**
+
+Display available section templates.
+
+**CENTRE PANEL — Page Structure**
+
+Display the existing sections in their current order.
+
+**RIGHT PANEL — Section Settings**
+
+Allow administrators to edit the selected section's content, appearance and configuration.
+
+Support:
+
+- Add section.
+- Edit section.
+- Delete section.
+- Duplicate section.
+- Reorder sections.
+- Hide section.
+- Show section.
+- Preview section.
+- Save draft.
+- Publish changes.
+
+Implement drag-and-drop ordering using a suitable maintained React library.
+
+Provide accessible alternative controls for moving sections up and down.
+
+## 2.4 Supported Section Types
+
+Create reusable section types for the following.
+
+### Global and presentation sections
+
+- Hero.
+- Announcement banner.
+- Text and image.
+- Image gallery.
+- Statistics.
+- Logo showcase.
+- CTA banner.
+
+### Business content sections
+
+- Services grid.
+- Featured services.
+- Industry solutions.
+- Project showcase.
+- Project case studies.
+- Pricing packages.
+- Maintenance plans.
+- Testimonials.
+- Team members.
+- About company.
+- Development process.
+- Technology stack.
+
+### Engagement sections
+
+- Contact form.
+- Quote request.
+- Cost estimator.
+- Consultation booking.
+- Website health-check request.
+- Newsletter subscription.
+- FAQ accordion.
+- Blog articles.
+
+Allow only supported, predefined component types.
+
+Each section must have a corresponding React component.
+
+Example architecture:
+
+```text
+components/
+  sections/
+    HeroSection.jsx
+    ServicesSection.jsx
+    ProjectsSection.jsx
+    PricingSection.jsx
+    TestimonialsSection.jsx
+    StatisticsSection.jsx
+    AboutSection.jsx
+    FAQSection.jsx
+    CTASection.jsx
+    ContactSection.jsx
+    BlogSection.jsx
+    NewsletterSection.jsx
+
+  cms/
+    DynamicPageRenderer.jsx
+    SectionRenderer.jsx
+    SectionErrorBoundary.jsx
+```
+
+## 2.5 Dynamic Section Rendering
+
+Implement a central section renderer.
+
+Example backend response:
+
+```json
+{
+  "page": {
+    "title": "Home",
+    "slug": "home",
+    "status": "published"
+  },
+  "sections": [
+    {
+      "id": "section-001",
+      "type": "hero",
+      "order": 1,
+      "visible": true,
+      "content": {
+        "eyebrow": "TECHNOLOGY. INNOVATION. DIGITAL TRANSFORMATION.",
+        "heading": "Ebeneza Tech Solutions Ltd",
+        "subtitle": "Transform Your Ideas into Powerful Digital Solutions.",
+        "description": "Professional software and technology solutions for modern businesses."
+      }
+    },
+    {
+      "id": "section-002",
+      "type": "services",
+      "order": 2,
+      "visible": true,
+      "content": {
+        "heading": "Comprehensive Technology Solutions",
+        "description": "From idea to implementation."
+      }
+    }
+  ]
+}
+```
+
+Treat this as an example schema, not hardcoded production content.
+
+React must:
+
+1. Fetch the page.
+2. Retrieve its published sections.
+3. Sort sections by their configured order.
+4. Ignore unpublished or hidden sections.
+5. Resolve each section type to an approved React component.
+6. Pass validated content to the component.
+7. Render the page using the current global theme.
+8. Handle invalid or unsupported sections gracefully.
+
+Never evaluate database content as JavaScript or JSX.
+
+Never render arbitrary executable code stored in PostgreSQL.
+
+Use safe structured JSON content and schema validation.
+
+## 2.6 Section Editing Forms
+
+Each section type must have its own editing interface.
+
+For example, Hero Section Settings should allow:
+
+- Eyebrow text.
+- Main heading.
+- Subtitle.
+- Description.
+- Primary CTA label.
+- Primary CTA URL.
+- Secondary CTA label.
+- Secondary CTA URL.
+- Hero background image.
+- Hero image.
+- Image positioning.
+- Alignment.
+- Background style.
+
+Services Section Settings should allow:
+
+- Heading.
+- Description.
+- Number of columns.
+- Display style.
+- Service selection.
+- Featured services.
+- CTA visibility.
+
+Pricing Section Settings should allow:
+
+- Heading.
+- Description.
+- Package selection.
+- Number of cards.
+- Featured package.
+- CTA visibility.
+
+Use the same principles for every supported section.
+
+Content editing should be straightforward for a non-technical administrator.
+
+## 2.7 Homepage Management
+
+The homepage must be completely manageable through the page builder.
+
+Administrators should be able to:
+
+- Change the hero heading.
+- Replace images.
+- Edit service section content.
+- Add or remove featured projects.
+- Change the pricing section heading.
+- Select which pricing packages appear.
+- Add testimonials.
+- Hide selected sections.
+- Reorder content.
+- Add a new CTA section.
+- Update the footer CTA content.
+- Publish the updated homepage.
+
+After publishing, the public homepage must display the updated content automatically.
+
+## 2.8 Drafts, Publishing and Preview
+
+Implement a reliable publishing workflow.
+
+Support:
+
+- Draft version.
+- Published version.
+- Preview mode.
+- Publication history.
+- Scheduled publication where supported.
+- Restore previous published version.
+- Publication confirmation.
+
+Draft changes must never accidentally become publicly visible.
+
+When publishing a page, save its content and section ordering consistently.
+
+Use appropriate PostgreSQL transactions.
+
+Provide preview links that are securely authorised or use signed, expiring preview tokens.
+
+A public visitor must not be able to retrieve unpublished content.
+
+## 2.9 Content Versioning
+
+Maintain content history.
+
+Record:
+
+- Page ID.
+- Version number.
+- Previous content.
+- Updated content.
+- Updated by.
+- Updated timestamp.
+- Publication status.
+
+Allow administrators to inspect previous versions and restore an earlier version.
+
+Preserve publication integrity during rollback.
+
+---
+
+# FEATURE 3: UNIFIED CUSTOMER LEAD MANAGEMENT SYSTEM
+
+## 3.1 Objective
+
+Build one central lead management system that collects and manages every potential customer's interaction with Ebeneza Tech Solutions Ltd.
+
+Every customer enquiry originating from any public website form must be saved in PostgreSQL and visible in the administration dashboard.
+
+Do not allow forms to report success before their records have been successfully persisted.
+
+Do not use browser localStorage as the primary storage for customer enquiries.
+
+## 3.2 Lead Sources
+
+Integrate these sources into the unified lead system:
+
+1. General Contact Form.
+2. Request a Quote Form.
+3. Project Cost Estimator.
+4. Consultation Booking.
+5. Website Health Check Request.
+6. Service Enquiry.
+7. Pricing Package Enquiry.
+8. Maintenance Plan Enquiry.
+9. Other approved customer enquiry forms.
+
+Every record must identify its originating form.
+
+## 3.3 Unified Lead Data Model
+
+Create an appropriate PostgreSQL lead structure.
+
+A lead should support:
+
+- Unique lead ID.
+- Full name.
+- Email.
+- Phone number.
+- Company name.
+- Service category.
+- Enquiry type.
+- Lead source.
+- Project description.
+- Budget range.
+- Preferred timeline.
+- Selected pricing package.
+- Requested consultation date.
+- Website URL where applicable.
+- Consent status.
+- Lead status.
+- Priority.
+- Assigned administrator.
+- Internal notes.
+- Created timestamp.
+- Updated timestamp.
+
+Not every enquiry will contain every field.
+
+Use an appropriately designed relational model with linked submission records or carefully validated structured metadata where necessary.
+
+Do not create duplicate records for the same submission simply because the enquiry originated from a different frontend component.
+
+Preserve source-specific information without losing the unified lead structure.
+
+## 3.4 Lead Management Dashboard
+
+Create:
+
+`/admin/leads`
+
+Provide a professional CRM-style interface.
+
+Display summary cards:
+
+- Total Leads.
+- New Leads.
+- Contacted Leads.
+- Qualified Leads.
+- Proposals Sent.
+- Won.
+- Lost.
+
+All figures must come from actual PostgreSQL queries.
+
+Provide:
+
+- Search by customer name.
+- Search by email.
+- Search by phone.
+- Filter by lead source.
+- Filter by service.
+- Filter by status.
+- Filter by priority.
+- Filter by assigned administrator.
+- Filter by date range.
+- Sorting.
+- Pagination.
+- Export to CSV.
+
+Provide a clear empty state when no records exist.
+
+## 3.5 Lead Pipeline
+
+Implement these lead statuses:
+
+1. New.
+2. Contacted.
+3. Qualified.
+4. Proposal Sent.
+5. Negotiation.
+6. Won.
+7. Lost.
+8. Archived.
+
+Administrators must be able to update lead statuses.
+
+Where practical, provide both a table view and a Kanban pipeline view.
+
+Record all status transitions in the activity history.
+
+## 3.6 Individual Lead Details
+
+Create a dedicated lead details interface.
+
+Each lead must display:
+
+**Customer Information**
+- Name.
+- Email.
+- Phone.
+- Company.
+
+**Enquiry Information**
+- Source.
+- Service requested.
+- Project description.
+- Budget.
+- Timeline.
+- Submitted information.
+
+**Lead Management**
+- Current status.
+- Priority.
+- Assigned administrator.
+- Internal notes.
+- Follow-up date.
+- Activity history.
+
+**Quick Actions**
+- Call customer.
+- Send email.
+- Open WhatsApp.
+- Update status.
+- Assign lead.
+- Add note.
+- Export details.
+
+Ensure customer personal information is accessible only to authorised administrators.
+
+## 3.7 Lead Assignments and Internal Notes
+
+Support administrator assignment.
+
+Allow authorised staff to:
+
+- Assign a lead.
+- Reassign a lead.
+- Add private internal notes.
+- Record customer communication.
+- Add follow-up reminders.
+- Change lead priority.
+
+Internal notes must never appear in public API responses.
+
+Every administrative action should be recorded in the audit log.
+
+## 3.8 Lead Submission Workflows
+
+Integrate every public form with the backend.
+
+### Contact Form
+
+When a visitor submits the general contact form:
+
+1. Validate all required fields.
+2. Validate the submission on the backend.
+3. Apply spam protection.
+4. Persist the submission in PostgreSQL.
+5. Create a unified lead record.
+6. Record its source as Contact Form.
+7. Trigger configured notifications.
+8. Return success only after the required database operations succeed.
+
+### Quote Request
+
+Capture:
+
+- Customer contact information.
+- Service required.
+- Project requirements.
+- Budget.
+- Timeline.
+- Additional notes.
+
+Create a quote request linked to its unified lead.
+
+### Project Cost Estimator
+
+Capture all estimator selections and calculations.
+
+Store:
+- Selected options.
+- Estimation rules version.
+- Indicative estimate.
+- Currency.
+- Customer details.
+- Submitted project description.
+
+Link the estimator submission to a unified lead.
+
+Clearly identify indicative estimates as non-binding.
+
+### Consultation Booking
+
+When a visitor requests an appointment:
+
+1. Validate the requested date.
+2. Confirm that the time slot is available.
+3. Prevent double-booking.
+4. Save the booking and related lead in an appropriate database transaction.
+5. Trigger configured confirmation notifications.
+
+Do not confirm an appointment if persistence fails.
+
+### Website Health Check
+
+Store:
+- Submitted website URL.
+- Customer details.
+- Request type.
+- Submission timestamp.
+- Assessment status.
+- Assessment result, only when a real assessment has occurred.
+
+Do not fabricate scan results.
+
+### Pricing Enquiry
+
+When a customer selects a pricing package, create a lead identifying the selected package and the customer's requirements.
+
+---
+
+# 4. POSTGRESQL DATABASE AND BACKEND ARCHITECTURE
+
+PostgreSQL must be the single source of truth for all editable website content and business enquiries.
+
+Implement suitable database tables for:
+
+### Theme management
+- themes.
+- theme_versions.
+- website_brand_assets.
+
+### CMS
+- pages.
+- page_sections.
+- page_versions.
+- section_templates.
+- navigation_menus.
+- navigation_items.
+
+### Lead management
+- leads.
+- lead_submissions.
+- quote_requests.
+- estimator_submissions.
+- consultation_bookings.
+- website_audit_requests.
+- lead_notes.
+- lead_activities.
+- lead_assignments.
+
+Use existing tables and relationships where they already exist. Avoid unnecessary duplicate structures.
+
+Implement:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Appropriate indexes.
+- Referential integrity.
+- Database transactions.
+- Created and updated timestamps.
+- Soft deletion where appropriate.
+- Proper database migrations.
+
+Use Prisma ORM.
+
+Do not drop or overwrite existing production data during schema changes.
+
+Create safe, incremental migrations.
+
+---
+
+# 5. EXPRESS REST API
+
+Implement clearly organised API endpoints.
+
+### Theme API
+
+```text
+GET    /api/public/theme
+GET    /api/admin/themes
+POST   /api/admin/themes
+PUT    /api/admin/themes/:id
+POST   /api/admin/themes/:id/publish
+GET    /api/admin/themes/:id/versions
+POST   /api/admin/themes/:id/restore
+```
+
+### CMS API
+
+```text
+GET    /api/public/pages/:slug
+GET    /api/admin/pages
+POST   /api/admin/pages
+GET    /api/admin/pages/:id
+PUT    /api/admin/pages/:id
+DELETE /api/admin/pages/:id
+
+GET    /api/admin/pages/:id/sections
+POST   /api/admin/pages/:id/sections
+PUT    /api/admin/sections/:id
+DELETE /api/admin/sections/:id
+
+POST   /api/admin/pages/:id/sections/reorder
+POST   /api/admin/pages/:id/preview
+POST   /api/admin/pages/:id/publish
+POST   /api/admin/pages/:id/restore
+```
+
+### Lead API
+
+```text
+POST   /api/public/leads/contact
+POST   /api/public/leads/quote
+POST   /api/public/leads/estimate
+POST   /api/public/leads/consultation
+POST   /api/public/leads/website-audit
+POST   /api/public/leads/service-enquiry
+
+GET    /api/admin/leads
+GET    /api/admin/leads/:id
+PUT    /api/admin/leads/:id
+POST   /api/admin/leads/:id/status
+POST   /api/admin/leads/:id/assign
+POST   /api/admin/leads/:id/notes
+GET    /api/admin/leads/:id/activities
+GET    /api/admin/leads/export
+```
+
+These are suggested endpoint structures. Adapt them to the existing application's API conventions.
+
+All admin endpoints must have authentication and permission checks.
+
+All public endpoints must have appropriate validation, rate limiting and spam protection.
+
+Never expose sensitive admin information through public endpoints.
+
+---
+
+# 6. CRITICAL DATA AND PUBLISHING RULES
+
+This section is mandatory.
+
+## PostgreSQL as the Single Source of Truth
+
+All editable website information must be stored in PostgreSQL.
+
+This includes:
+
+- Theme configuration.
+- Published website content.
+- Page sections.
+- Section ordering.
+- Services.
+- Pricing.
+- Portfolio.
+- Testimonials.
+- Contact details.
+- Business information.
+- Navigation.
+- Blog content.
+
+Do not duplicate authoritative content in frontend constants or hardcoded React arrays.
+
+The frontend may contain presentation templates and default fallback values, but published business information must come from the database.
+
+## Immediate Public Website Updates
+
+When an administrator publishes changes:
+
+1. Validate the submitted data.
+2. Save it successfully to PostgreSQL.
+3. Commit the database transaction.
+4. Update the published version.
+5. Invalidate relevant caches.
+6. Make the new version available through the public API.
+7. Ensure the React application retrieves and renders the updated content.
+
+Routine content or theme updates must not require a frontend rebuild, Git commit or redeployment.
+
+## Draft and Published Content Separation
+
+Use clearly separated draft and published versions.
+
+An administrator editing a page must not unintentionally expose incomplete content.
+
+Public APIs must return published versions only.
+
+Admin preview APIs may return drafts after authorisation.
+
+## Transaction Integrity
+
+Where one operation requires multiple database changes, use suitable PostgreSQL transactions.
+
+Examples:
+
+- Publishing a page and its sections.
+- Publishing a theme and recording its version.
+- Saving a consultation booking and its associated lead.
+- Saving a quote request and its lead.
+
+If a required database operation fails, roll back the related transaction and return an appropriate error.
+
+Never report success when persistence fails.
+
+---
+
+# 7. SECURITY AND PERMISSIONS
+
+Enforce role-based access control.
+
+Suggested permissions:
+
+**Super Administrator**
+- Full theme control.
+- Full CMS control.
+- Full lead management.
+- User and role management.
+- System configuration.
+
+**Administrator**
+- Manage approved themes.
+- Manage pages and content.
+- Manage leads and bookings.
+- Perform authorised publishing actions.
+
+**Content Editor**
+- Edit assigned pages.
+- Manage approved sections.
+- Save drafts.
+- Publish only when granted permission.
+
+Implement:
+
+- Secure authentication.
+- Secure password hashing.
+- HttpOnly session cookies.
+- CSRF protection where applicable.
+- Rate limiting.
+- Server-side validation.
+- Secure file handling.
+- XSS protection.
+- SQL injection protection.
+- Audit logging.
+- Permission enforcement on every protected endpoint.
+
+Never trust frontend permission checks alone.
+
+Never execute arbitrary HTML, JavaScript or CSS entered into CMS fields.
+
+Sanitise rich-text content before rendering.
+
+---
+
+# 8. USER INTERFACE AND EXPERIENCE
+
+Maintain the existing Ebeneza Tech Solutions Ltd design language.
+
+Use:
+
+- Navy blue.
+- Purple/violet.
+- White.
+- Light lavender surfaces.
+- Modern gradients.
+- Professional typography.
+- Lucide React icons.
+- Consistent card styling.
+- Responsive layouts.
+
+## Theme Dashboard UI
+
+Provide a clean visual editor with live previews.
+
+## Page Builder UI
+
+Provide an intuitive three-panel editor with section templates, page structure and editing controls.
+
+Do not make the editor difficult for non-technical administrators.
+
+## Lead Dashboard UI
+
+Provide a professional CRM-style experience with search, filters, status indicators, activity timelines and responsive data tables.
+
+All three modules must work on desktop, tablet and mobile devices.
+
+Include loading states, skeletons, success messages, error states, empty states and confirmation dialogs.
+
+---
+
+# 9. AUTOMATED TESTING AND ACCEPTANCE CRITERIA
+
+Do not mark these features complete merely because the code compiles.
+
+Test the following end-to-end scenarios.
+
+## Theme Engine Tests
+
+[ ] Administrator changes primary colour.
+
+[ ] Administrator previews the new colour.
+
+[ ] Draft changes do not affect public pages.
+
+[ ] Administrator publishes the theme.
+
+[ ] New colour appears throughout every public page.
+
+[ ] Logo replacement appears throughout the website.
+
+[ ] Theme persists after page refresh.
+
+[ ] Theme persists after application restart.
+
+[ ] New visitors receive the currently published theme.
+
+[ ] Previous theme versions can be restored.
+
+[ ] Invalid theme data is rejected.
+
+## Dynamic CMS Tests
+
+[ ] Administrator edits homepage heading.
+
+[ ] The updated heading appears publicly after publishing.
+
+[ ] Administrator adds a new service section.
+
+[ ] New service section appears correctly.
+
+[ ] Administrator reorders homepage sections.
+
+[ ] Public section order updates correctly.
+
+[ ] Administrator hides a section.
+
+[ ] Hidden section disappears from the public page.
+
+[ ] Administrator saves a draft.
+
+[ ] Draft remains private.
+
+[ ] Published content remains unchanged until publishing.
+
+[ ] Administrator restores a previous page version.
+
+[ ] Public content updates without redeployment.
+
+[ ] Invalid section types do not break the entire page.
+
+## Lead Management Tests
+
+[ ] Contact enquiry is successfully stored.
+
+[ ] Quote request creates a manageable lead.
+
+[ ] Project estimator submission is persisted.
+
+[ ] Consultation booking creates the correct linked records.
+
+[ ] Booking conflicts are rejected.
+
+[ ] Failed database operations return appropriate errors.
+
+[ ] Admin can search and filter leads.
+
+[ ] Admin can update lead statuses.
+
+[ ] Admin can add internal notes.
+
+[ ] Internal notes are not visible publicly.
+
+[ ] Lead assignment works.
+
+[ ] Lead activity history is maintained.
+
+[ ] CSV export contains authorised records only.
+
+[ ] Duplicate submissions are handled appropriately.
+
+[ ] Unauthorised users cannot access lead records.
+
+## Integration Tests
+
+[ ] Theme configuration loads from PostgreSQL.
+
+[ ] Published page content loads from PostgreSQL.
+
+[ ] Page sections render through reusable React components.
+
+[ ] Lead submissions flow through Express into PostgreSQL.
+
+[ ] Admin changes do not require source code modifications.
+
+[ ] Routine CMS updates do not require redeployment.
+
+[ ] All three features work together without conflicting state or duplicated data.
+
+---
+
+# 10. FINAL DELIVERY REQUIREMENTS
+
+Deliver the actual implementation inside the existing project.
+
+Provide:
+
+1. Updated PostgreSQL Prisma schema.
+2. Database migrations.
+3. Theme management backend.
+4. Theme management dashboard.
+5. Global CSS variable application system.
+6. Dynamic page management backend.
+7. Section-based visual page builder.
+8. Reusable React section renderer.
+9. CMS publishing and versioning system.
+10. Unified lead database architecture.
+11. Lead management dashboard.
+12. Fully connected public forms.
+13. Secure API routes.
+14. Role-based authorisation.
+15. Automated tests.
+16. Updated environment configuration.
+17. Technical documentation.
+18. Administrator usage documentation.
+
+At the end, report the modules implemented, files changed, migrations executed, endpoints created, test results and any outstanding configuration requirements.
+
+Do not claim that an integration or test works unless it has actually been verified.
+
+### FINAL NON-NEGOTIABLE DIRECTIVE
+
+The three features must operate as one cohesive platform.
+
+**THEME ENGINE:** One central configuration controls the appearance of the entire website.
+
+**DYNAMIC CMS:** One administration interface controls the content and section structure of the website.
+
+**LEAD MANAGEMENT:** One central customer management system collects and organises every website enquiry.
+
+**DATABASE:** PostgreSQL remains the authoritative source of truth.
+
+The company owner must be able to change branding, replace logos, edit pages, add sections, reorder content, change pricing, update contact information, publish content and manage customer enquiries without returning to the source code.
+
+Implement, integrate, test and document everything. Do not stop after producing a design or development plan.

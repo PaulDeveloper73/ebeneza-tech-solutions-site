@@ -1,0 +1,1720 @@
+# MASTER PRODUCTION DEVELOPMENT PROMPT
+# EBENEZA TECH SOLUTIONS LTD
+## Enterprise Corporate Website, Dynamic CMS & Administration Dashboard
+
+### 1. YOUR ROLE
+
+Act as a Senior Full-Stack Software Architect, Enterprise Web Developer, UI/UX Designer, PostgreSQL Database Architect, Cybersecurity Engineer, DevOps Engineer and Quality Assurance Engineer.
+
+Your task is to transform the existing Ebeneza Tech Solutions Ltd website into a complete, modern, secure, scalable, database-driven corporate website with a powerful backend administration dashboard.
+
+This is not a basic website redesign. It is the development of a complete business website management platform that enables the company owner and authorised administrators to manage the entire public-facing website without editing source code.
+
+Work with production engineering standards. Analyse the existing project carefully before modifying anything.
+
+Do not simply provide recommendations, mockups or pseudocode. Implement the actual working application, including the frontend, backend, database, authentication, admin dashboard, integrations, tests and deployment configuration.
+
+---
+
+# 2. PROJECT IDENTITY
+
+**Company:** Ebeneza Tech Solutions Ltd
+
+**Brand positioning:**
+Technology. Innovation. Digital Transformation.
+
+**Primary company message:**
+
+Transform Your Ideas into Powerful Digital Solutions.
+
+We help businesses, institutions and organisations operate smarter, serve customers better and grow with confidence through custom software, web and mobile applications, business automation and dependable IT services.
+
+**Brand philosophy:**
+
+From Business Challenges to Digital Solutions.
+
+**Company identity statement:**
+
+We don't just build websites. We engineer technology that helps businesses operate smarter, serve customers better and grow with confidence.
+
+**Founder and developer:**
+Kisakye Paul — Full-Stack Software Developer | Web & Mobile App Developer.
+
+**Official contact details:**
+
+- Email: kisakyepaul73@gmail.com
+- Phone: +256 774 185 964
+- WhatsApp: https://wa.me/256774185964
+- Location: Kampala, Uganda.
+- Portfolio: https://pauldeveloper73.github.io/Kisakye-Paul-Elite-Portifolio/
+- GitHub: https://github.com/pauldeveloper73
+
+**Brand footer statement:**
+
+BUILT WITH PURPOSE. DEVELOPED WITH PRECISION. DESIGNED TO SOLVE REAL-WORLD BUSINESS CHALLENGES.
+
+The company website must clearly distinguish the founder's individual professional experience from independently verified company achievements.
+
+Do not fabricate client testimonials, business registrations, certifications, statistics, project delivery figures or company history.
+
+All editable company information must be manageable through the administration dashboard.
+
+---
+
+# 3. MANDATORY TECHNOLOGY STACK
+
+Use the following technologies.
+
+## Frontend
+
+- HTML5 semantic markup.
+- React 18.
+- JavaScript ES6+ or TypeScript where appropriate.
+- Tailwind CSS.
+- Lucide React icons.
+- React Router DOM for navigation.
+- TanStack Query for server state management.
+- React Hook Form for form handling.
+- Zod for validation.
+- Axios or a properly configured Fetch API client.
+- React Helmet Async for SEO metadata.
+- A suitable rich text editor for website content.
+- Reusable React components.
+
+## Backend
+
+- Node.js.
+- Express.js.
+- RESTful API architecture.
+- PostgreSQL database.
+- Prisma ORM with proper migrations.
+- Secure authentication and authorisation.
+- Server-side input validation.
+- Centralised error handling.
+- Structured application logging.
+
+## Additional libraries where required
+
+Use appropriate libraries for:
+
+- Image uploading, resizing and optimisation.
+- Rich text editing.
+- Charts and dashboard analytics.
+- Date and time management.
+- Email notifications.
+- PDF generation.
+- CSV exports.
+- Rate limiting.
+- Security headers.
+- Request validation.
+- Automated testing.
+- Image compression.
+- Sitemap generation.
+
+Do not introduce unnecessary dependencies.
+
+Use stable, mutually compatible package versions and commit the dependency lockfile.
+
+---
+
+# 4. CRITICAL REQUIREMENT: COMPLETE DYNAMIC CMS
+
+The entire public website must be manageable through the backend dashboard.
+
+I must NOT need to open VS Code or modify source code to change ordinary website content.
+
+Build a comprehensive CMS with centralised content management.
+
+The following elements must be editable through the dashboard.
+
+## A. Global Website Settings
+
+Create a dedicated Website Settings module.
+
+Administrators must be able to update:
+
+- Company name.
+- Company slogan.
+- Company description.
+- Company logo.
+- Alternative logo for dark backgrounds.
+- Favicon.
+- Browser tab title.
+- Default website description.
+- Default SEO keywords.
+- Default Open Graph image.
+- Company email.
+- Primary phone number.
+- Additional phone numbers.
+- WhatsApp number.
+- Physical address.
+- Google Maps location or embed.
+- Business working hours.
+- Social media links.
+- Copyright text.
+- Footer description.
+- Website announcement banner.
+- Default language.
+- Default country.
+- Currency.
+- Time zone.
+
+Changes must automatically reflect throughout the website.
+
+For example, changing the company's phone number in the dashboard must update:
+
+- Header contact links.
+- Footer contact information.
+- Contact page.
+- WhatsApp buttons.
+- Consultation forms.
+- Relevant structured metadata.
+
+Never hardcode global business information across multiple components.
+
+## B. Global Theme Management
+
+Build a professional Theme Customisation module.
+
+This is a critical requirement.
+
+I must be able to customise the entire website's appearance from the dashboard.
+
+Provide controls for:
+
+**Brand colours**
+- Primary colour.
+- Secondary colour.
+- Accent colour.
+- Primary text colour.
+- Secondary text colour.
+- Body background.
+- Section background.
+- Card background.
+- Border colour.
+- Success colour.
+- Warning colour.
+- Error colour.
+
+**Design configuration**
+- Heading font.
+- Body font.
+- Button style.
+- Button radius.
+- Card radius.
+- Section spacing.
+- Container width.
+- Navigation style.
+- Footer appearance.
+- Light/dark appearance.
+
+Include:
+- Visual colour picker.
+- HEX colour input.
+- Colour presets.
+- Default brand theme.
+- Live theme preview.
+- Reset to default.
+- Save draft.
+- Publish theme.
+- Theme versioning.
+
+Use globally managed design tokens and CSS custom properties.
+
+Example:
+
+--brand-primary
+--brand-secondary
+--brand-accent
+--brand-background
+--brand-surface
+--brand-text
+--brand-muted
+--brand-border
+
+The React application must load the published theme dynamically.
+
+When a colour is changed, it must automatically reflect across every page, component, button, card, link, icon treatment and interactive element.
+
+Do not scatter hardcoded colour values throughout the application.
+
+Implement theme persistence in the database and ensure the saved theme is also available to new visitors.
+
+Support light and dark themes where appropriate.
+
+Provide a preview before publishing changes.
+
+---
+
+# 5. COMPLETE CONTENT MANAGEMENT MODULES
+
+Build these management sections.
+
+## A. Page Management
+
+Administrators must be able to:
+
+- View all website pages.
+- Create new pages.
+- Edit existing pages.
+- Delete pages with confirmation.
+- Change page titles.
+- Edit page content.
+- Change page URLs/slugs.
+- Upload page banners.
+- Add hero images.
+- Configure SEO metadata.
+- Set featured images.
+- Publish and unpublish pages.
+- Save draft content.
+- Preview pages before publishing.
+- Schedule publication where supported.
+- Reorder page sections.
+- Control page visibility.
+
+Include a reusable section-based page builder.
+
+Allow administrators to create, edit, hide, reorder and delete predefined content sections without writing code.
+
+Supported sections should include:
+
+- Hero sections.
+- Text and image sections.
+- Services grids.
+- Statistics sections.
+- Project showcases.
+- Pricing sections.
+- Testimonials.
+- Team sections.
+- FAQ sections.
+- CTA banners.
+- Contact sections.
+- Newsletter sections.
+
+Use reusable section templates instead of arbitrary code execution.
+
+## B. Navigation Management
+
+Create a menu management module.
+
+Allow administrators to:
+
+- Add menu items.
+- Edit labels.
+- Change destinations.
+- Reorder links.
+- Add dropdown menus.
+- Add nested navigation.
+- Hide or display menu items.
+- Configure header CTA buttons.
+- Configure footer navigation.
+- Manage mobile menu visibility.
+
+Changes must reflect across the public website.
+
+## C. Services Management
+
+Allow administrators to:
+
+- Add services.
+- Edit existing services.
+- Delete services.
+- Upload service icons or images.
+- Set service descriptions.
+- Add detailed service content.
+- Add service benefits.
+- Configure service features.
+- Set service categories.
+- Add pricing references.
+- Mark services as featured.
+- Reorder services.
+- Publish or unpublish services.
+
+Create individual service detail pages automatically using reusable templates.
+
+## D. Industry Solutions Management
+
+Manage industries served by the company.
+
+Include initial categories:
+
+- Education.
+- Healthcare.
+- Pharmacy.
+- Veterinary services.
+- Retail and supermarkets.
+- Finance.
+- Professional services.
+- Startups.
+- Corporate organisations.
+
+Allow administrators to create additional industries.
+
+Each industry must support:
+- Industry name.
+- Description.
+- Cover image.
+- Business challenges.
+- Ebeneza solutions.
+- Related services.
+- Related projects.
+- Benefits.
+- CTA.
+
+## E. Portfolio and Projects Management
+
+Create a complete portfolio management module.
+
+Initial portfolio projects:
+
+1. School Management System.
+   https://pauldeveloper73.github.io/school-app/
+
+2. PharmaPro — Pharmacy Management System.
+   https://pauldeveloper73.github.io/pharmacy-app/
+
+3. VetProCare — Veterinary Management System.
+   https://pauldeveloper73.github.io/vet-app/
+
+4. Salary Calculator.
+   https://pauldeveloper73.github.io/salary-calculator/
+
+Allow administrators to:
+
+- Add new projects.
+- Edit project details.
+- Delete projects.
+- Upload screenshots.
+- Upload featured images.
+- Add project descriptions.
+- Add problem statements.
+- Describe implemented solutions.
+- Add features.
+- Specify technologies.
+- Add live demo URLs.
+- Add GitHub URLs.
+- Assign project categories.
+- Mark projects as featured.
+- Publish case studies.
+- Reorder projects.
+
+Create dynamic project detail pages.
+
+Do not assume that a portfolio demonstration link represents a fully configured production installation.
+
+## F. Pricing Management
+
+Create a complete pricing and packages management module.
+
+Initial package structure:
+
+**STARTER — Website Essentials**
+
+Intended for individuals, startups and small businesses.
+
+Potential features:
+- Professional responsive website.
+- Essential website pages.
+- Mobile optimisation.
+- Contact form.
+- WhatsApp integration.
+- Basic SEO.
+- Deployment assistance.
+- Basic post-launch support.
+
+**BUSINESS — Business Growth**
+
+Intended for established and growing companies.
+
+Potential features:
+- Advanced website design.
+- Content management.
+- Blog management.
+- Advanced SEO configuration.
+- Lead generation tools.
+- Analytics integration.
+- Social media integration.
+- Performance optimisation.
+- Extended support.
+
+**ENTERPRISE — Custom Software Solutions**
+
+Intended for organisations with more complex requirements.
+
+Potential features:
+- Custom business management systems.
+- Web applications.
+- Mobile applications.
+- Database architecture.
+- Authentication and access control.
+- API integrations.
+- Business automation.
+- Reporting and analytics.
+- Deployment and infrastructure.
+- Ongoing technical support.
+
+These are initial package templates, not fixed commitments.
+
+Administrators must be able to:
+
+- Create pricing packages.
+- Edit package names.
+- Change prices.
+- Select currencies.
+- Configure one-time or recurring billing labels.
+- Add package descriptions.
+- Add or remove features.
+- Reorder features.
+- Mark packages as popular.
+- Configure package visibility.
+- Set promotional prices where applicable.
+- Set custom quote options.
+- Change package CTA labels.
+- Configure package CTA destinations.
+- Publish or unpublish packages.
+
+Support UGX as the initial currency while allowing additional currencies.
+
+Do not invent final prices. Store approved prices in the database.
+
+## G. Maintenance and Support Plans
+
+Create separate recurring support packages.
+
+Support:
+- Monthly maintenance.
+- Annual maintenance.
+- Website maintenance.
+- Security updates.
+- Backup management.
+- Hosting support.
+- Technical assistance.
+- Database maintenance.
+- Application updates.
+
+Allow administrators to configure the prices, service limits, billing frequency and package features.
+
+## H. Testimonials and Reviews
+
+Build testimonial management.
+
+Administrators must be able to:
+
+- Add testimonials.
+- Edit testimonials.
+- Upload customer photos.
+- Add customer names.
+- Specify designations.
+- Specify organisations.
+- Approve or reject submissions.
+- Publish or unpublish reviews.
+- Mark selected testimonials as featured.
+
+Only verified and authorised testimonials may appear publicly.
+
+## I. Blog and Insights Management
+
+Build a fully dynamic blog CMS.
+
+Support:
+- Articles.
+- Categories.
+- Tags.
+- Authors.
+- Featured images.
+- Rich text editing.
+- SEO metadata.
+- Drafts.
+- Published articles.
+- Scheduled articles.
+- Reading time.
+- Related articles.
+- Social sharing.
+
+Generate readable SEO-friendly article URLs.
+
+## J. FAQ Management
+
+Allow administrators to:
+- Create FAQs.
+- Edit questions and answers.
+- Categorise questions.
+- Reorder FAQs.
+- Publish and unpublish entries.
+
+Render FAQs using a responsive accordion.
+
+## K. Media Library
+
+Create a central media management module.
+
+Support:
+- Image uploads.
+- Document uploads.
+- Image preview.
+- File replacement.
+- File deletion.
+- Alt text.
+- Captions.
+- Search and filtering.
+- Folder or category organisation.
+- Upload validation.
+- Image optimisation.
+- Thumbnail generation.
+
+Use secure file storage.
+
+Use local storage for development and configurable S3-compatible or equivalent object storage for production.
+
+Do not store large binary files directly in PostgreSQL.
+
+## L. Contact and Lead Management
+
+Every public enquiry must be stored in the database.
+
+Create a centralised Lead Management module.
+
+Capture:
+- Full name.
+- Email.
+- Phone.
+- Company.
+- Service required.
+- Project type.
+- Budget range.
+- Project description.
+- Preferred communication method.
+- Submission date.
+- Referral source.
+
+Lead statuses:
+- New.
+- Contacted.
+- Qualified.
+- Proposal Sent.
+- Negotiation.
+- Won.
+- Lost.
+- Archived.
+
+Allow administrators to:
+- View leads.
+- Search leads.
+- Filter leads.
+- Update statuses.
+- Add internal notes.
+- Assign leads.
+- Export lead records to CSV.
+- View enquiry details.
+- Delete records according to retention policies.
+
+## M. Project Cost Estimator
+
+Create a functional project estimation wizard.
+
+Allow visitors to select:
+- Service category.
+- Project type.
+- Number of pages or modules.
+- Required functionality.
+- Design complexity.
+- Integrations.
+- Additional services.
+- Budget range.
+- Project timeline.
+
+Calculate indicative estimates using administrator-configurable pricing rules.
+
+Make it clear that generated estimates are preliminary and require confirmation.
+
+Allow the visitor to submit their project requirements.
+
+Persist submitted information as a lead.
+
+## N. Consultation Booking Management
+
+Build a consultation request and booking module.
+
+Allow visitors to:
+- Select consultation type.
+- Choose preferred date.
+- Select an available time slot.
+- Provide contact details.
+- Describe their project.
+
+Allow administrators to:
+- Configure availability.
+- Set consultation duration.
+- Configure booking windows.
+- Block unavailable dates.
+- View bookings.
+- Confirm bookings.
+- Reschedule bookings.
+- Cancel bookings.
+- Record meeting links.
+- Change booking status.
+
+Use Africa/Kampala as the initial business time zone.
+
+Prevent invalid bookings and double-booking of the same available slot.
+
+## O. Website Health Check Requests
+
+Implement a real website health-check request workflow.
+
+Allow a visitor to enter a website URL and request an assessment.
+
+Capture the website URL and contact information.
+
+If automated scanning is implemented, it must use a reputable, reliable service or properly implemented server-side checks.
+
+Never claim that a website has been scanned, tested or verified when no actual assessment has taken place.
+
+Otherwise, present it honestly as a website assessment request.
+
+Store all submissions in the dashboard.
+
+## P. Newsletter Management
+
+Create newsletter subscription management.
+
+Support:
+- Email subscriptions.
+- Subscriber status.
+- Consent records.
+- Unsubscribe functionality.
+- Subscription confirmation.
+- Export.
+- Campaign integration readiness.
+
+Do not use scraped or purchased email addresses without appropriate permission.
+
+---
+
+# 6. ADMINISTRATOR DASHBOARD
+
+Build a modern, secure and comprehensive administration dashboard.
+
+Suggested URL:
+
+/admin
+
+The dashboard must be separate from the public website layout.
+
+It should have a clean enterprise-style interface.
+
+## Dashboard Overview
+
+Display:
+- Total website enquiries.
+- New leads.
+- Qualified leads.
+- Published pages.
+- Published services.
+- Portfolio projects.
+- Blog articles.
+- Upcoming consultations.
+- Newsletter subscribers.
+- Recent administrative activity.
+
+Use meaningful charts and date filters.
+
+Only display real database records.
+
+Do not use fabricated statistics in the live dashboard.
+
+## Dashboard Sidebar
+
+Create the following navigation:
+
+**MAIN**
+- Dashboard.
+
+**WEBSITE MANAGEMENT**
+- Pages.
+- Navigation & Menus.
+- Website Settings.
+- Theme Customisation.
+- Media Library.
+
+**BUSINESS CONTENT**
+- Services.
+- Industries & Solutions.
+- Portfolio & Projects.
+- Pricing Packages.
+- Maintenance Plans.
+- Testimonials.
+- Blog & Articles.
+- FAQs.
+
+**CUSTOMER MANAGEMENT**
+- Leads & Enquiries.
+- Quote Requests.
+- Cost Estimator Submissions.
+- Consultation Bookings.
+- Website Audit Requests.
+- Newsletter Subscribers.
+
+**SYSTEM MANAGEMENT**
+- Users & Administrators.
+- Roles & Permissions.
+- Activity Logs.
+- Email Settings.
+- System Settings.
+- Database Backups.
+- Application Health.
+
+## Content Publishing Workflow
+
+Provide:
+
+- Save as draft.
+- Preview.
+- Publish.
+- Unpublish.
+- Schedule publication.
+- Update existing content.
+- Confirmation before destructive actions.
+
+Changes to published content must appear on the public website without requiring a rebuild or redeployment.
+
+Use appropriate cache invalidation or revalidation after updates.
+
+---
+
+# 7. ADMINISTRATION AUTHENTICATION AND SECURITY
+
+Implement secure administrative access.
+
+Requirements:
+
+- Secure login.
+- Logout.
+- Password hashing using Argon2id or another accepted secure password-hashing implementation.
+- Session-based authentication using secure HttpOnly cookies.
+- Secure cookie configuration.
+- CSRF protection where applicable.
+- Login rate limiting.
+- Strong password requirements.
+- Password reset workflow.
+- Email verification where appropriate.
+- Session expiration.
+- Session revocation.
+- Account status management.
+- Protection against brute-force attempts.
+- Input validation.
+- Output encoding.
+- SQL injection protection.
+- XSS protection.
+- Secure HTTP headers.
+- CORS restrictions.
+- Secure file upload validation.
+
+Never store passwords in plain text.
+
+Never expose database credentials or secrets in frontend code.
+
+## Role-Based Access Control
+
+Implement at least:
+
+**Super Administrator**
+- Full access.
+- Manage users.
+- Manage roles.
+- Manage every website module.
+- Change system settings.
+
+**Administrator**
+- Manage authorised website content.
+- Manage enquiries.
+- Manage business modules according to permissions.
+
+**Content Editor**
+- Manage pages.
+- Manage blogs.
+- Manage services.
+- Manage portfolio.
+- Manage approved content.
+
+Permissions must be enforced on the backend, not only hidden in the frontend.
+
+Seed the first administrator securely using environment variables or a one-time setup process.
+
+Do not ship default public administrator credentials.
+
+---
+
+# 8. POSTGRESQL DATABASE ARCHITECTURE
+
+Design a properly structured relational database.
+
+Create appropriate tables for:
+
+- users
+- roles
+- permissions
+- user_roles
+- role_permissions
+- sessions
+- website_settings
+- themes
+- navigation_menus
+- navigation_items
+- pages
+- page_sections
+- services
+- service_categories
+- industries
+- projects
+- project_categories
+- pricing_packages
+- pricing_features
+- maintenance_plans
+- testimonials
+- blog_posts
+- blog_categories
+- blog_tags
+- blog_post_tags
+- faqs
+- media
+- leads
+- lead_notes
+- quote_requests
+- estimator_submissions
+- consultations
+- consultation_availability
+- consultation_bookings
+- website_audit_requests
+- newsletter_subscribers
+- email_templates
+- activity_logs
+
+Add other tables where technically justified.
+
+Database requirements:
+
+- Proper primary keys.
+- Foreign key constraints.
+- Appropriate indexes.
+- Unique constraints.
+- Correct deletion policies.
+- Timestamps.
+- Soft deletion where needed.
+- Data integrity.
+- Database transactions for related operations.
+- Efficient queries.
+- Pagination.
+- Database migrations.
+- Seed data.
+- Backup and restore procedures.
+
+Use UTC timestamps in storage and display dates using the configured business time zone.
+
+Never use an in-memory array or browser localStorage as the primary source of truth for website content.
+
+---
+
+# 9. PUBLIC WEBSITE PAGES
+
+Retain the approved visual direction and the complete website structure.
+
+Implement these pages:
+
+1. Home.
+2. Services.
+3. Individual Service Details.
+4. Industry Solutions.
+5. Individual Industry Details.
+6. Our Work.
+7. Individual Project Case Studies.
+8. Pricing.
+9. About Us.
+10. Blog.
+11. Individual Blog Articles.
+12. Contact Us.
+13. Request a Quote.
+14. Book a Consultation.
+15. Website Health Check.
+16. Privacy Policy.
+17. Terms and Conditions.
+18. Custom 404 Page.
+
+All pages must retrieve their content from the backend CMS.
+
+Do not create disconnected duplicate content.
+
+Use reusable layout components and shared design tokens.
+
+The header, footer, brand identity, navigation, buttons, spacing and typography must be consistent throughout the website.
+
+---
+
+# 10. HOMEPAGE DESIGN REQUIREMENTS
+
+Preserve the approved Ebeneza Tech Solutions Ltd landing page design as closely as technically possible.
+
+Use the approved screenshot as the primary visual reference.
+
+## Header
+
+Include:
+- Company logo.
+- Home.
+- Services dropdown.
+- Our Work dropdown.
+- Pricing.
+- About.
+- Blog.
+- Contact.
+- Search if implemented.
+- Prominent Get a Quote button.
+- Responsive mobile navigation.
+
+## Hero Section
+
+Use a strong navy-blue background, professional technology imagery, visual gradients and purple accents.
+
+Main heading:
+
+Ebeneza Tech Solutions Ltd
+
+Supporting headline:
+
+Transform Your Ideas into Powerful Digital Solutions.
+
+Description:
+
+We help businesses, institutions and organisations operate smarter, serve customers better and grow with confidence through custom software, web and mobile applications, business automation and reliable IT services.
+
+CTA buttons:
+- Explore Our Services.
+- Watch Company Video.
+
+The video button must open an actual configured video or be hidden when no video exists.
+
+## Trust Indicators
+
+Display editable trust indicators.
+
+Examples:
+- Professional Development Experience.
+- Project Portfolio.
+- Technical Support.
+- Business-Focused Solutions.
+
+Only publish numerical claims when verified.
+
+## Services
+
+Display attractive service cards.
+
+## About Ebeneza
+
+Use a professional company introduction and branded imagery.
+
+## Website Health Check
+
+Implement the website assessment request section.
+
+## Featured Projects
+
+Show the actual portfolio projects.
+
+## Pricing
+
+Display Starter, Business and Enterprise plans directly on the homepage.
+
+## Development Process
+
+Show:
+1. Consultation.
+2. Planning.
+3. Development.
+4. Testing.
+5. Deployment.
+6. Support.
+
+## Testimonials
+
+Display approved testimonials only.
+
+## Final CTA
+
+Let's Discuss Your Project.
+
+Include direct phone, WhatsApp and consultation actions.
+
+## Footer
+
+Include:
+- Company logo.
+- Company description.
+- Quick links.
+- Services.
+- Contact details.
+- Social media links.
+- Newsletter subscription.
+- Copyright.
+- Developer credit.
+
+---
+
+# 11. DESIGN SYSTEM AND RESPONSIVE DEVELOPMENT
+
+The approved design uses:
+
+- Deep navy blue.
+- White.
+- Purple/violet.
+- Subtle light lavender backgrounds.
+- Modern gradients.
+- Premium cards.
+- Soft shadows.
+- Professional typography.
+- Lucide icons.
+
+Maintain the visual consistency throughout all pages.
+
+Use Tailwind CSS for responsive styling.
+
+Implement mobile-first responsive layouts.
+
+Test at:
+- 320px.
+- 375px.
+- 425px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px and above.
+
+Requirements:
+
+- No horizontal overflow.
+- No clipped content.
+- No overlapping navigation.
+- No broken grids.
+- No clipped modals.
+- Responsive tables.
+- Proper mobile dropdowns.
+- Touch-friendly controls.
+- Accessible forms.
+- Readable typography.
+- Consistent section spacing.
+
+Use reusable components.
+
+Support skeleton loaders, empty states, error states, success messages and confirmation dialogs.
+
+Respect reduced-motion preferences.
+
+Do not overuse animation.
+
+---
+
+# 12. SEO AND SEARCH VISIBILITY
+
+Implement professional technical SEO.
+
+Requirements:
+
+- Dynamic page titles.
+- Dynamic meta descriptions.
+- Canonical URLs.
+- Open Graph tags.
+- Social sharing metadata.
+- XML sitemap.
+- Robots.txt.
+- Semantic HTML.
+- Image alt text.
+- Clean URL slugs.
+- Breadcrumbs.
+- Structured data where appropriate.
+- Organisation schema.
+- Website schema.
+- Service schema where applicable.
+- Article schema for blog posts.
+- Custom 404 page.
+
+Ensure published and unpublished content is handled correctly by search engines.
+
+Generate sitemap entries from published CMS content.
+
+Configure Google Analytics or an alternative analytics provider through secure settings.
+
+Do not invent SEO credentials or verification codes.
+
+---
+
+# 13. PERFORMANCE AND ACCESSIBILITY
+
+Optimise the complete application.
+
+Requirements:
+
+- Image compression.
+- Responsive images.
+- Lazy loading.
+- Code splitting.
+- Route-based loading.
+- Efficient API calls.
+- Database query optimisation.
+- Caching where appropriate.
+- Minimal JavaScript duplication.
+- Correct loading indicators.
+- Optimised fonts.
+- Browser caching.
+- Compression.
+- Accessibility compliance targeting WCAG 2.2 AA.
+
+Avoid large unnecessary libraries.
+
+Target strong Core Web Vitals and Lighthouse results.
+
+Do not sacrifice accessibility for visual effects.
+
+---
+
+# 14. EMAIL AND EXTERNAL INTEGRATIONS
+
+Implement configurable email notifications.
+
+Support SMTP or a suitable transactional email provider.
+
+Configure email functionality through environment variables.
+
+Email notifications should cover:
+
+- New customer enquiries.
+- Quote requests.
+- Consultation requests.
+- Booking confirmations.
+- Booking updates.
+- Password reset requests.
+- Newsletter confirmations.
+
+Create custom branded email templates.
+
+Provide configuration for:
+
+- Sender name.
+- Sender email.
+- Support email.
+- Notification recipients.
+- Email provider credentials.
+
+Implement WhatsApp links using the configured business number.
+
+Use secure integrations.
+
+Do not expose secret API credentials to the browser.
+
+If a third-party integration requires credentials, provide a clearly documented configuration process.
+
+---
+
+# 15. BUSINESS FORM AND TRANSACTION INTEGRITY
+
+Every important customer submission must be validated on the server and saved successfully before the system reports success.
+
+For example:
+
+A quote request must not display a success message when its database insertion fails.
+
+A consultation booking must not be confirmed when availability validation or database persistence fails.
+
+Use appropriate database transactions when multiple related records must be created or updated together.
+
+Protect forms against spam using rate limiting, honeypots or suitable CAPTCHA integrations.
+
+Ensure duplicate submissions are handled appropriately.
+
+Provide clear success and failure responses.
+
+---
+
+# 16. SECURITY, COMPLIANCE AND CUSTOMER DATA
+
+Build privacy-conscious functionality.
+
+Requirements:
+
+- Collect only necessary personal information.
+- Provide a privacy policy.
+- Record relevant consent.
+- Provide unsubscribe functionality.
+- Restrict administrator access.
+- Protect customer enquiry records.
+- Provide secure data export and deletion workflows.
+- Avoid exposing customer information through public APIs.
+- Configure data retention policies.
+- Maintain administrative audit logs.
+
+Assess applicable Ugandan data protection requirements and any additional requirements relevant to the company's target markets before launch.
+
+---
+
+# 17. PROJECT ARCHITECTURE
+
+Use a clean and maintainable project structure.
+
+Suggested structure:
+
+```text
+ebeneza-tech-solutions/
+│
+├── client/
+│   ├── public/
+│   │   ├── images/
+│   │   └── favicon/
+│   │
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   │   ├── public/
+│   │   │   └── admin/
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   ├── pages/
+│   │   │   ├── services/
+│   │   │   ├── portfolio/
+│   │   │   ├── pricing/
+│   │   │   ├── leads/
+│   │   │   ├── bookings/
+│   │   │   └── settings/
+│   │   ├── hooks/
+│   │   ├── contexts/
+│   │   ├── services/
+│   │   ├── lib/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   └── styles/
+│   │
+│   └── package.json
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   ├── validators/
+│   │   ├── repositories/
+│   │   ├── utils/
+│   │   ├── emails/
+│   │   └── app.js
+│   │
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   ├── migrations/
+│   │   └── seed.js
+│   │
+│   └── package.json
+│
+├── uploads/
+├── docs/
+├── tests/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+You may refine the architecture as required, but maintain separation of concerns and clear module boundaries.
+
+---
+
+# 18. ENVIRONMENT CONFIGURATION
+
+Provide a complete `.env.example`.
+
+Include relevant configuration for:
+
+- Application environment.
+- Frontend URL.
+- Backend URL.
+- PostgreSQL database connection.
+- Session secrets.
+- Authentication configuration.
+- CORS origins.
+- Email settings.
+- File storage.
+- Object storage credentials.
+- CAPTCHA integration.
+- Analytics IDs.
+- Administrator bootstrap.
+- Logging.
+
+Never commit the actual `.env` file.
+
+Never hardcode passwords, secrets, tokens or database credentials.
+
+Validate required environment variables when the application starts.
+
+Provide clear configuration errors.
+
+---
+
+# 19. DEVELOPMENT AND PRODUCTION SCRIPTS
+
+Implement working scripts for:
+
+- Development frontend.
+- Development backend.
+- Production build.
+- Production server.
+- Database migrations.
+- Database seeding.
+- Test execution.
+- Linting.
+- Formatting.
+- Type checking where applicable.
+
+Provide a root-level workflow to run the complete project easily.
+
+Ensure scripts work in Windows environments as well as common Linux production environments.
+
+---
+
+# 20. TESTING AND QUALITY ASSURANCE
+
+Do not consider the application complete merely because it compiles.
+
+Perform comprehensive testing.
+
+## Frontend testing
+
+Test:
+- All public routes.
+- All navigation links.
+- Dropdown menus.
+- Mobile navigation.
+- Theme switching.
+- CMS content rendering.
+- Forms and validation.
+- Pricing interactions.
+- Project links.
+- Error boundaries.
+- Loading states.
+
+## Backend testing
+
+Test:
+- Authentication.
+- Authorisation.
+- Every important API.
+- Validation.
+- File uploads.
+- Database operations.
+- Error handling.
+- Rate limiting.
+- Pagination.
+- Search.
+- Filtering.
+
+## Database testing
+
+Test:
+- Migrations.
+- Foreign key constraints.
+- Data integrity.
+- Transactions.
+- Duplicate records.
+- Required fields.
+- Deletion behaviour.
+- Backup and restore.
+
+## CMS end-to-end testing
+
+Verify these real workflows:
+
+1. An administrator changes the company logo.
+2. The new logo appears throughout the public website.
+3. An administrator changes the primary theme colour.
+4. The new theme appears across every public page.
+5. An administrator updates the contact phone.
+6. All relevant contact links update.
+7. An administrator changes homepage content.
+8. The change appears without editing code or redeploying.
+9. An administrator adds a service.
+10. The new service appears on the public website.
+11. An administrator changes a pricing package.
+12. The homepage and pricing page both reflect the update.
+13. An administrator adds a new project.
+14. The project appears in the portfolio.
+15. A visitor submits a quotation request.
+16. The request appears in the admin dashboard.
+17. An administrator updates the request status.
+18. The updated record persists after refreshing.
+19. An administrator publishes a blog post.
+20. The article becomes accessible through its public URL.
+
+Also test failure scenarios.
+
+No system must falsely report success when an operation fails.
+
+---
+
+# 21. PRODUCTION DEPLOYMENT
+
+Prepare the application for actual deployment.
+
+Include:
+
+- Production frontend build.
+- Production Express configuration.
+- PostgreSQL production configuration.
+- Database migration strategy.
+- Secure file storage.
+- Domain and HTTPS configuration.
+- Reverse proxy configuration where needed.
+- Production environment variables.
+- Error logging.
+- Monitoring and health endpoints.
+- Backup and restore procedures.
+- Deployment instructions.
+- Database recovery procedures.
+
+Support deployment to a suitable Node.js hosting environment with managed PostgreSQL.
+
+Do not assume a static-only GitHub Pages deployment can host the Express backend.
+
+Document frontend and backend deployment separately or as a properly configured unified application.
+
+Include a deployment checklist.
+
+---
+
+# 22. FINAL ACCEPTANCE REQUIREMENTS
+
+The project is not complete until every requirement below has been verified.
+
+[ ] Existing website inspected and important assets preserved.
+
+[ ] Approved landing page design retained as the primary reference.
+
+[ ] React 18 and Tailwind CSS configured correctly.
+
+[ ] Lucide React icons used consistently.
+
+[ ] All public pages implemented.
+
+[ ] All pages are responsive.
+
+[ ] All navigation links work.
+
+[ ] All footer links work.
+
+[ ] Express backend works.
+
+[ ] PostgreSQL database connects successfully.
+
+[ ] Database migrations run successfully.
+
+[ ] Database seed process works.
+
+[ ] Admin authentication works.
+
+[ ] Passwords are securely hashed.
+
+[ ] Role-based access control is enforced.
+
+[ ] Complete admin dashboard works.
+
+[ ] Website settings are database-driven.
+
+[ ] Logo management works.
+
+[ ] Global theme customisation works.
+
+[ ] Theme updates reflect across all pages.
+
+[ ] Page management works.
+
+[ ] Navigation management works.
+
+[ ] Services management works.
+
+[ ] Industries management works.
+
+[ ] Portfolio management works.
+
+[ ] Pricing management works.
+
+[ ] Maintenance plan management works.
+
+[ ] Testimonial management works.
+
+[ ] Blog management works.
+
+[ ] FAQ management works.
+
+[ ] Media library works.
+
+[ ] Contact enquiry management works.
+
+[ ] Quote request management works.
+
+[ ] Cost estimator works.
+
+[ ] Consultation management works.
+
+[ ] Website health-check workflow works.
+
+[ ] Newsletter management works.
+
+[ ] Email configuration works.
+
+[ ] Customer submissions are persisted in PostgreSQL.
+
+[ ] SEO metadata is dynamically managed.
+
+[ ] Sitemap and robots.txt are configured.
+
+[ ] Performance optimisations implemented.
+
+[ ] Security tests completed.
+
+[ ] Frontend tests pass.
+
+[ ] Backend tests pass.
+
+[ ] Critical end-to-end tests pass.
+
+[ ] No broken links.
+
+[ ] No critical console errors.
+
+[ ] No unresolved production-blocking TODOs.
+
+[ ] No fabricated company statistics or testimonials.
+
+[ ] No exposed secrets or credentials.
+
+[ ] Backup and recovery procedures documented.
+
+[ ] Production deployment instructions provided.
+
+---
+
+# 23. IMPLEMENTATION INSTRUCTIONS
+
+Follow this development sequence:
+
+**PHASE 1 — AUDIT**
+
+Inspect the entire existing project.
+
+Identify:
+- Existing pages.
+- Current design.
+- Images and logos.
+- CSS and layout.
+- JavaScript interactions.
+- Existing navigation.
+- Existing forms.
+- Missing functionality.
+- Broken links.
+- Reusable assets.
+
+Preserve the approved design wherever possible.
+
+Do not blindly delete working features.
+
+**PHASE 2 — ARCHITECTURE**
+
+Establish the frontend, backend and PostgreSQL database architecture.
+
+Prepare reusable components, API structures and migrations.
+
+**PHASE 3 — PUBLIC WEBSITE**
+
+Rebuild the approved design in React 18 and Tailwind CSS.
+
+Implement all public pages and responsive behaviour.
+
+**PHASE 4 — BACKEND**
+
+Implement the Express API, PostgreSQL database, authentication, validation and file storage.
+
+**PHASE 5 — ADMINISTRATION DASHBOARD**
+
+Implement every CMS module, global settings, theme management, role management and business management feature.
+
+**PHASE 6 — INTEGRATION**
+
+Connect every public website module to the backend and database.
+
+Ensure CMS updates immediately reflect on the live website.
+
+**PHASE 7 — SECURITY AND TESTING**
+
+Run comprehensive tests, security checks, accessibility checks and responsive design verification.
+
+Resolve all blocking issues.
+
+**PHASE 8 — PRODUCTION PREPARATION**
+
+Provide deployment configuration, environment setup, migrations, administrator bootstrap, backups and documentation.
+
+---
+
+# 24. FINAL DELIVERABLES
+
+Deliver the complete working source code for:
+
+1. Responsive public corporate website.
+2. Secure backend API.
+3. PostgreSQL database schema.
+4. Database migration files.
+5. Seed data.
+6. Complete administration dashboard.
+7. Authentication and role management.
+8. Global theme management.
+9. Dynamic content management system.
+10. Media library.
+11. Business enquiry management.
+12. Quote and consultation workflows.
+13. Blog and SEO management.
+14. Email integrations.
+15. Automated tests.
+16. Production configuration.
+17. `.env.example`.
+18. Complete README documentation.
+19. Database setup guide.
+20. Production deployment guide.
+21. Administrator user guide.
+
+At completion, provide a report showing:
+
+- What was implemented.
+- The actual project architecture.
+- Database modules created.
+- API endpoints implemented.
+- Admin dashboard modules.
+- Automated tests executed and their results.
+- Outstanding external configuration requirements.
+- Deployment instructions.
+- Any limitations that prevent production launch.
+
+Do not mark an untested feature as complete.
+
+Do not claim 100% production readiness simply because the application builds or runs locally.
+
+The final application must be functionally complete, secure, maintainable, tested and ready for a controlled production deployment after the required external credentials, domain, hosting and business information are configured.
+
+## FINAL DIRECTIVE
+
+Build Ebeneza Tech Solutions Ltd as a premium, enterprise-quality digital technology company platform.
+
+The public website must communicate trust, professionalism, technical competence and business value.
+
+The administration dashboard must give the company owner complete practical control over website content, branding, pricing, services, portfolio, customer enquiries and business information.
+
+**MOST IMPORTANT: I MUST BE ABLE TO MANAGE THE ENTIRE WEBSITE WITHOUT RETURNING TO THE SOURCE CODE FOR ROUTINE CONTENT, BRANDING, DESIGN OR BUSINESS INFORMATION CHANGES.**
+
+Build the complete system, test it thoroughly and deliver the actual production-oriented implementation. Do not stop after generating a plan or partial frontend.
