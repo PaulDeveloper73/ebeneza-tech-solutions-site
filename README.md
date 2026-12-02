@@ -21,6 +21,11 @@
 
 ---
 
+<p align="center">
+  <img src="assets/images/Ebeneza Tech Solutions Banner.png" alt="EBENEZA TECH SOLUTIONS LTD banner" width="100%" />
+</p>
+---
+
 # WELCOME TO EBENEZA TECH SOLUTIONS LTD
 
 Your business deserves more than ordinary technology. It deserves digital solutions designed around your goals, customers and everyday operations.
@@ -32,6 +37,18 @@ Whether you need a professional business website, a custom management system, a 
 We believe technology should make business easier, improve the way people work and create opportunities for sustainable growth.
 
 **Our commitment is to understand your needs, deliver solutions with purpose and build lasting professional relationships.**
+
+## Website preview
+
+<p align="center">
+  <a href="https://pauldeveloper73.github.io/ebeneza-tech-solutions-site/">
+    <strong>Visit Ebeneza Tech Solutions Ltd →</strong>
+  </a>
+</p>
+
+<p align="center">
+  <img src="assets/images/Ebeneza Tech Solutions Homepage.png" alt="Ebeneza Tech Solutions Ltd Homepage" width="100%" />
+</p>
 
 # OUR SERVICES
 
